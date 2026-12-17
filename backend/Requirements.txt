@@ -1,0 +1,63 @@
+# Backend — PFA Document Intelligence
+# Install : pip install -r requirements.txt
+
+# ── Web framework ──────────────────────────────
+fastapi==0.116.2
+python-multipart>=0.0.18,<0.1
+uvicorn[standard]==0.29.0
+
+# ── Database ───────────────────────────────────
+sqlalchemy==2.0.30
+
+# ── Validation ─────────────────────────────────
+pydantic==2.7.1
+
+# ── OCR ────────────────────────────────────────
+pdfplumber==0.11.0
+pdf2image==1.17.0
+pytesseract==0.3.10
+Pillow==10.3.0
+
+# ── NER ────────────────────────────────────────
+spacy==3.7.4
+# After install run: python -m spacy download fr_core_news_md
+
+# ── Classification ─────────────────────────────
+# (stage4_classify uses regex — no extra dependency)
+# Optional LLM batch:
+# ollama   (install separately from ollama.ai)
+
+# ── Language detection ─────────────────────────
+langdetect==1.0.9
+
+# ── Static files ───────────────────────────────
+aiofiles==23.2.1
+
+# ── Vector database ────────────────────────────
+chromadb>=1.5.0
+# NOTE: sentence-transformers is NOT required — ChromaDB's built-in
+# ONNXMiniLM-L6-v2 embedding function is used instead (no PyTorch needed).
+
+# ── RAG Chatbot (merged from RAG_Chatbot/requirements.txt) ─────
+groq>=0.11.0
+python-dotenv==1.0.1
+
+# Embeddings: multilingual-e5-small via ONNX Runtime (no PyTorch).
+# onnxruntime, tokenizers and huggingface_hub already ship with chromadb,
+# but are listed explicitly since embeddings.py imports them directly.
+onnxruntime>=1.17.0
+tokenizers>=0.15.0
+huggingface_hub>=0.20.0
+numpy==1.26.4
+
+# ── Features used by the API ─────────────────────────────────
+# Install PyTorch separately with the wheel matching the CPU or GPU.
+scikit-learn==1.5.2
+transformers==4.46.3
+sentencepiece==0.2.0
+protobuf>=4.25.0,<7
+
+# ── Existing offline corpus maintenance scripts ─────────────
+beautifulsoup4>=4.12,<5
+Faker>=24,<40
+reportlab>=4,<6

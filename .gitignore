@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.env
+*.log
+
+# Uploads & storage
+backend/uploads/
+backend/chroma/
+backend/backfill_chroma.py
+
+# Generated / training data
+backend/ocr/generated/
+backend/ocr/scraped/
+backend/ocr/ocr_output/
+backend/ocr/training_data/
+backend/ocr/models/
+backend/ocr/*.pkl
+backend/ocr/*.joblib
+backend/scripts/logs/
+backend/summarize/summaries_mt5.json
+
+# ML models (binary, large)
+backend/models/*.pkl
+backend/models/*.joblib
+
+# SQLite
+backend/pfa.db
+backend/*.db
+
+# Environment
+!.env.example
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Claude internal
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Configuration locale et journaux SQLite
+.env.*
+!.env.example
+.venv/
+venv/
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Rapports et livrables du projet
+/documentation/
+/DOCKER_REPORT.md
+/RAPPORT_TECHNIQUE.md
+/scripts/generate_report.py

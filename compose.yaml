@@ -1,0 +1,63 @@
+name: pfa
+
+services:
+  nginx:
+    build: ./docker/nginx
+    image: pfa-nginx:local
+    ports:
+      - "${PFA_HTTP_BIND:-127.0.0.1}:${PFA_HTTP_PORT:-8081}:8080"
+    depends_on:
+      frontend:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    networks:
+      - web
+      - api
+    healthcheck:
+      test: ["CMD", "sh", "-ec", "wget -q -O /dev/null http://127.0.0.1:8080/ && wget -q -O /dev/null http://127.0.0.1:8080/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    image: pfa-frontend:local
+    networks:
+      - web
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    image: pfa-backend:local
+    environment:
+      PFA_SQLITE_PATH: /data/pfa.db
+      PFA_PRELOAD_MODELS: "${PFA_PRELOAD_MODELS:-0}"
+      GROQ_API_KEY: "${GROQ_API_KEY:-}"
+      GROQ_MODEL: "${GROQ_MODEL:-llama-3.3-70b-versatile}"
+    volumes:
+      - data:/data
+    networks:
+      - api
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      start_period: 180s
+      retries: 5
+    restart: unless-stopped
+
+networks:
+  web:
+    driver: bridge
+  api:
+    driver: bridge
+
+volumes:
+  data:

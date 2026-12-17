@@ -1,0 +1,7 @@
+{
+  "extraPaths": ["./backend", "./backend/RAG_Chatbot"],
+  "reportAttributeAccessIssue": "none",
+  "reportArgumentType": "none",
+  "reportGeneralTypeIssues": "none",
+  "reportCallIssue": "none"
+}
